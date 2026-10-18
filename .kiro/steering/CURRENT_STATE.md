@@ -40,8 +40,10 @@ live-validated (us-west-1, then migrated to eu-south-1).
    inherited from the module's disposable design.
 3. **Local ephemeral state** — `infra/terraform.tfstate` is gitignored; there is
    no remote backend or shared state.
-4. **`site/` is untracked** — the Astro landing page is deployed separately and
-   intentionally not committed to this repo.
+4. **The landing page lives in a private repo** — `../cloudless-proxy-site`
+   (Astro `web/` + Terraform `infra/` via `ql4b/website/aws`, delegated
+   `proxy.cloudless.sh` zone). Moved out of the untracked `site/` dir on
+   2026-10-18; not yet applied/deployed.
 5. **No CI / release automation** — unlike the module, the wrapper has no
    semantic-release or GitHub Actions; small fixes go straight to `main`.
 
