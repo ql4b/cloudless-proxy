@@ -159,9 +159,12 @@ cloudless-proxy/
 
 ## Cost
 
-~$0.0042/hour for an on-demand `t4g.nano` in `us-east-1`. Scale to zero (or set
-`TF_VAR_ttl_hours`) to drop compute cost to zero between uses. Typical usage
-(deploy for an hour, then scale down or destroy) costs about a cent.
+About $0.01/hour while running in `us-east-1`: the on-demand `t4g.nano`
+($0.0042/h), its public IPv4 address ($0.005/h) and the 8 GB gp3 root volume
+(~$0.001/h). That is ~$7/month if left running 24/7, plus standard egress on
+your traffic. Scale to zero (or set `TF_VAR_ttl_hours`) and the instance, IP and
+volume are all gone, so the cost drops to $0. Typical usage (deploy for an hour,
+then scale down or destroy) costs about a cent.
 
 ## Shell Integration
 
