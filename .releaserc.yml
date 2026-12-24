@@ -1,0 +1,19 @@
+branches:
+  - main
+
+# Tags and GitHub releases only. No changelog commit back to main: the repo
+# changes land through PRs, and a bot push to main would bypass that.
+plugins:
+  - - "@semantic-release/commit-analyzer"
+    - preset: conventionalcommits
+  - - "@semantic-release/release-notes-generator"
+    - preset: conventionalcommits
+      presetConfig:
+        types:
+          - type: feat
+            section: Features
+          - type: fix
+            section: Bug Fixes
+          - type: perf
+            section: Performance Improvements
+  - - "@semantic-release/github"
