@@ -25,6 +25,7 @@ jobs:
     uses: ql4b/.github/.github/workflows/terraform-module-ci.yml@4198101c411d167ea29e739fa47bc500b072d34b # main
     with:
       working_dir: infra
+      terraform_version: "~> 1.12"
       unit_test_filter: ""
       run_docs: false
     permissions:
