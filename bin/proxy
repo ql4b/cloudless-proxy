@@ -10,9 +10,12 @@ export AWS_PAGER=""
 REGION="${AWS_REGION:-eu-central-1}"
 PROFILE="${AWS_PROFILE:-ql4b}"
 PORT="${PROXY_PORT:-8888}"
-# ASG / ownership tag — must match module.this.id (the proxy:managed-by tag value).
-ASG_NAME="${PROXY_ASG_NAME:-cloudless-proxy}"
-MANAGED_BY="${PROXY_MANAGED_BY:-cloudless-proxy}"
+# ASG / ownership tag — must match module.this.id (the proxy:managed-by tag
+# value), which null-label builds as <namespace>-<name>. Derive it from .env so
+# changing NAME/NAMESPACE just works; PROXY_* remain as explicit overrides.
+_ID="${NAMESPACE:+$NAMESPACE-}${NAME:-proxy}"
+ASG_NAME="${PROXY_ASG_NAME:-$_ID}"
+MANAGED_BY="${PROXY_MANAGED_BY:-$_ID}"
 
 _no_proxy() {
   unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
