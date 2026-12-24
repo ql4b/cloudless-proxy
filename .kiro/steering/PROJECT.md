@@ -23,9 +23,13 @@ by cloning a repo and running one command — no Terraform to write yourself.
 │   ├── variables.tf
 │   ├── outputs.tf  # asg_name, launch_template_id, region, instance_type, ttl_hours
 │   └── versions.tf # provider "aws" { region = var.region, profile = var.profile }
-├── site/           # Astro landing page for proxy.cloudless.sh (untracked; deployed separately)
 └── README.md
 ```
+
+The `proxy.cloudless.sh` landing page is NOT in this repo. It lives in the
+private sibling repo `../cloudless-proxy-site` (web/ + infra/ + Makefile, same
+pattern as cloudless-wba / cloudless-x402), so this public repo carries no site
+infra or deploy plumbing. Don't add a `site/` here.
 
 ## Configuration
 
